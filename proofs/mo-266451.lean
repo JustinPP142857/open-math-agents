@@ -1,16 +1,13 @@
 import OMAStatements.S_mo_266451
-import Mathlib
 
 open OMA.S_mo_266451
 
+-- Alternative to AndrewG179's proof in f84d4e7.
+-- Both the zero bundle and O(-1) have zero cohomology.
+-- Tensoring with O(1) separates their Euler characteristics.
 theorem OMA.solution : type_of% @OMA.S_mo_266451.main := by
-  intro h
-  rcases h with ⟨f, hf⟩
-  have h₁ := hf [1] [-1]
-  have h₂ := hf [0, 0] [-1]
-  have he : cohom [1] = cohom [0, 0] := by decide
-  have ht₁ : index (tensorDegrees [1] [-1]) = 1 := by decide
-  have ht₂ : index (tensorDegrees [0, 0] [-1]) = 0 := by decide
-  rw [he, ht₁] at h₁
-  rw [ht₂] at h₂
-  omega
+  rintro ⟨f, h⟩
+  have e : cohom [-1] = cohom [] := by decide
+  have a := h [-1] [1]
+  rw [e, h] at a
+  exact absurd a (by decide)
